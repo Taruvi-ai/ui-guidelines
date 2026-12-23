@@ -4,7 +4,7 @@ name: Taruvi UX
 description: UX context for AI-generated work on the Taruvi platform. Research, user and world models, glossary, and interaction standards.
 references:
   visual-standards: ./DESIGN.md
-  implementation: taruvi-refine-providers skill, taruvi-ui/components.md, taruvi-ui/datagrid.md
+  implementation: taruvi-refine-providers skill
 targets:
   hit-area-min: 24px
   touch-min: 24px
@@ -31,8 +31,8 @@ output improves.
 
 Inside a Taruvi application, `taruvi-refine-providers` is the primary source for
 *how to build* — provider wiring, Refine v5 hooks, list/filter/sort/pagination
-wiring. `taruvi-ui/components.md` and `taruvi-ui/datagrid.md` cover component
-import/prop guidance and MUI DataGrid v7 specifics. This file covers *what to
+wiring. For component and prop guidance, follow the UI library installed in the
+project. This file covers *what to
 build and why*. `DESIGN.md` holds token values and is only for environments
 without the component library.
 
@@ -142,8 +142,8 @@ How the product behaves.
 ### Accessibility
 
 - `<button>` for actions, `<a>`/`<Link>` for navigation. Never a click handler on
-  a `Box` or `div`.
-- One `<h1>` per page. `variant` is visual, `component` is semantic. Never skip
+  a `div`.
+- One `<h1>` per page. Visual size and semantic level are separate. Never skip
   heading levels.
 - Icon-only controls need `aria-label`. A tooltip is not an accessible name.
 - Color never carries meaning alone — chips, charts, and errors carry text, or
@@ -161,7 +161,7 @@ How the product behaves.
   (30px) is table-row only.
 - Landmarks present (`<main>`, `<nav>`, `<header>`). `document.title` updates on
   route change.
-- Modals set `aria-labelledby` to the `DialogTitle` id.
+- Modals set `aria-labelledby` to the dialog title's id.
 - Group focus with `:focus-within` for compound controls.
 - `aria-live="polite"` on the header status line, result counts, and selection
   counts. Skip link first in tab order.
@@ -441,10 +441,10 @@ state, each with a heading and a next action.
 
 | Condition | Icon | Action |
 | --- | --- | --- |
-| `total===0 && !search && !filters` | `FolderOpenRounded` | contained "+ Create" |
-| search active, 0 rows | `SearchOffRounded` | outlined "Clear search" |
-| filters active, 0 rows | `FilterListRounded` | outlined "Clear all" |
-| `isError` | `ErrorRounded` | contained "Try again" |
+| `total===0 && !search && !filters` | open folder | contained "+ Create" |
+| search active, 0 rows | search with a slash | outlined "Clear search" |
+| filters active, 0 rows | filter | outlined "Clear all" |
+| `isError` | error | contained "Try again" |
 
 `role="status"`, or `role="alert"` for the error variant. Icons `aria-hidden`.
 
@@ -454,10 +454,9 @@ something that may well exist, and the screen tells them nothing does.
 
 ### Tables
 
-Every action needs an accessible name — `GridActionsCellItem`'s `label`, not a
+Every action needs an accessible name — a real label, not a
 tooltip. Show five to six columns; beyond that, add a column picker or move the
-data to the detail page. MUI DataGrid v7 rendering specifics (alignment
-defaults, cell padding, flex-cell text overflow) live in `taruvi-ui/datagrid.md`.
+data to the detail page.
 
 ### Bulk actions toolbar
 

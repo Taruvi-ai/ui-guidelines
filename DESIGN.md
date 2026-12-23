@@ -139,7 +139,7 @@ design tools, prototyping environments, client demos, greenfield work, and
 customer theming. It describes how to build Taruvi-looking UI from scratch.
 
 **Inside a Taruvi application, do not use this file to build components.** Use
-the `taruvi-ui` reference docs (`components.md`, `datagrid.md`) instead. The
+the UI library installed in the project instead. The
 theme already implements everything specified below; rebuilding a Button from
 these values produces a duplicate that will drift from the real one and will
 not inherit fixes. Import the component, pass the prop. This file is the spec
@@ -155,8 +155,8 @@ Behavioral and research context lives in `UX.md`.
 
 The token *names* below are the shared contract, not the values. Every valid
 Taruvi `DESIGN.md` — including a client's reskinned copy forked for their own
-brand — must define these names, because `UX.md`, `components.md`, and
-`datagrid.md` reference them directly. A fork is free to change every value; it
+brand — must define these names, because `UX.md` and the app
+themes reference them directly. A fork is free to change every value; it
 is not free to rename or drop a token, or every cross-reference into those
 other files silently breaks.
 
@@ -309,17 +309,13 @@ affordance. Separate the two groups with a divider when they share a row.
 Avatars are 34px by default, 30px inside table rows. Icons run 20px inline, 24px
 standard, 32px and up for feature and empty-state use.
 
-For import-and-prop level detail (which component, which variant, which prop) —
-inside a real Taruvi app only — see `taruvi-ui/components.md` and
-`taruvi-ui/datagrid.md`.
-
 ## Iconography
 
 Icons are affordances, not decoration — add one only where it is tied to an
 action or control. Decorative glyphs on stat tiles, section headers, and card
 corners read as machine-generated. Empty-state illustrations are the exception.
 
-Use `*Rounded` variants exclusively. Never let one icon mean two things.
+Use one icon set and variant throughout. Never let one icon mean two things.
 
 ## Charts
 
