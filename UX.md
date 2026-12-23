@@ -4,7 +4,7 @@ name: Taruvi UX
 description: UX context for AI-generated work on the Taruvi platform. Research, user and world models, glossary, and interaction standards.
 references:
   visual-standards: ./DESIGN.md
-  implementation: taruvi-refine-providers skill, taruvi-ui/components.md, taruvi-ui/datagrid.md
+  implementation: taruvi-refine-providers skill
 targets:
   hit-area-min: 24px
   touch-min: 24px
@@ -31,13 +31,12 @@ output improves.
 
 Inside a Taruvi application, `taruvi-refine-providers` is the primary source for
 *how to build* — provider wiring, Refine v5 hooks, list/filter/sort/pagination
-wiring. `taruvi-ui/components.md` and `taruvi-ui/datagrid.md` cover component
-import/prop guidance and MUI DataGrid v7 specifics. This file covers *what to
+wiring. For component and prop guidance, follow the UI library installed in the
+project. This file covers *what to
 build and why*. `DESIGN.md` holds token values and is only for environments
 without the component library.
 
-Rules marked **[lint]** are candidates to move into ESLint; see
-`LINT_CANDIDATES.md`. Once a lint rule ships, delete the rule from here.
+Rules marked **[lint]** are candidates to move into ESLint. Once a lint rule ships, delete the rule from here.
 
 Sections are ordered by how much they change generation. The models and findings
 at the top tell an agent what to build; the standards below tell it what not to
@@ -141,9 +140,9 @@ How the product behaves.
 
 ### Accessibility
 
-- `<button>` for actions, `<a>`/`<Link>` for navigation. Never a click handler on
-  a `Box` or `div`.
-- One `<h1>` per page. `variant` is visual, `component` is semantic. Never skip
+- `<button>` for actions, a real link for navigation. Never a click handler on
+  a `div`.
+- One `<h1>` per page. Visual size and semantic level are separate. Never skip
   heading levels.
 - Icon-only controls need `aria-label`. A tooltip is not an accessible name.
 - Color never carries meaning alone — chips, charts, and errors carry text, or
@@ -157,11 +156,11 @@ How the product behaves.
 - Hit areas are 24x24 minimum even where the visual is smaller (2.5.8) — pad the
   target rather than enlarging the glyph **[lint]**.
 - Never remove a focus outline without a `:focus-visible` replacement.
-- Touch targets ≥24px; primary actions ≥44px. A `size="small"` `IconButton`
+- Touch targets ≥24px; primary actions ≥44px. A small icon button
   (30px) is table-row only.
 - Landmarks present (`<main>`, `<nav>`, `<header>`). `document.title` updates on
   route change.
-- Modals set `aria-labelledby` to the `DialogTitle` id.
+- Modals set `aria-labelledby` to the dialog title's id.
 - Group focus with `:focus-within` for compound controls.
 - `aria-live="polite"` on the header status line, result counts, and selection
   counts. Skip link first in tab order.
@@ -176,8 +175,8 @@ How the product behaves.
   label, and it is an example rather than an instruction (`e.g. jane@acme.com`).
 - Correct `type` and `inputmode` (`email`, `tel`, `url`, `inputmode="numeric"`)
   plus `autocomplete` tokens.
-- Related radios and checkboxes go in `<FormControl component="fieldset">` with
-  `<FormLabel component="legend">`.
+- Related radios and checkboxes go in a `<fieldset>` with
+  a `<legend>`.
 - Tab order matches visual order. `Enter` submits.
 - Disable spellcheck on emails, codes, and usernames.
 - Warn before navigating away with unsaved changes.
@@ -332,7 +331,7 @@ something else — say so and ask rather than building it.
 **A card is one logical unit, and its actions live inside it.** A toolbar, a form
 footer, or a section save belongs in the same card as the thing it acts on,
 separated by a hairline and set on `surface-subtle` — never split into its own
-`<Paper>`. A detached action bar reads as an unrelated fragment.
+surface. A detached action bar reads as an unrelated fragment.
 
 ### List page
 
@@ -441,10 +440,10 @@ state, each with a heading and a next action.
 
 | Condition | Icon | Action |
 | --- | --- | --- |
-| `total===0 && !search && !filters` | `FolderOpenRounded` | contained "+ Create" |
-| search active, 0 rows | `SearchOffRounded` | outlined "Clear search" |
-| filters active, 0 rows | `FilterListRounded` | outlined "Clear all" |
-| `isError` | `ErrorRounded` | contained "Try again" |
+| `total===0 && !search && !filters` | open folder | contained "+ Create" |
+| search active, 0 rows | search with a slash | outlined "Clear search" |
+| filters active, 0 rows | filter | outlined "Clear all" |
+| `isError` | error | contained "Try again" |
 
 `role="status"`, or `role="alert"` for the error variant. Icons `aria-hidden`.
 
@@ -454,10 +453,9 @@ something that may well exist, and the screen tells them nothing does.
 
 ### Tables
 
-Every action needs an accessible name — `GridActionsCellItem`'s `label`, not a
+Every action needs an accessible name — a real label, not a
 tooltip. Show five to six columns; beyond that, add a column picker or move the
-data to the detail page. MUI DataGrid v7 rendering specifics (alignment
-defaults, cell padding, flex-cell text overflow) live in `taruvi-ui/datagrid.md`.
+data to the detail page.
 
 ### Bulk actions toolbar
 
@@ -487,7 +485,7 @@ The card view inherits the list's search, filters, chips, result count, and
 pagination unchanged. Switching view changes the presentation, never the query —
 a user who has filtered to seven records sees the same seven.
 
-Whole-card navigation uses `<CardActionArea>` with no nested buttons. If a card
+Whole-card navigation makes the card one interactive element with no nested buttons. If a card
 needs both navigation and its own actions, the actions go in an overflow menu
 outside the action area.
 
@@ -496,18 +494,18 @@ outside the action area.
 Use when records are mobile-first, drag-ordered, or richer than scalars — not as
 a default alternative to rows.
 
-`<Card><CardContent>` → title row (`h5` plus overflow menu) → description → chip
-stack → footer (date, edit, delete). Every `IconButton` names its record
+Card → title row (`h5` plus overflow menu) → description → chip
+stack → footer (date, edit, delete). Every icon button names its record
 (`aria-label="Delete Website Redesign"`, not "Delete"). Whole-card navigation
-uses `<CardActionArea>` with no nested buttons. Drag-to-reorder needs a keyboard
+makes the card one interactive element with no nested buttons. Drag-to-reorder needs a keyboard
 or tap alternative.
 
 ### Stat / KPI card
 
-A plain themed `<Card>`. The number is the hero — `h3` with `component="p"`, not
+A plain themed card. The number is the hero — `h3` size in a `<p>`, not
 a heading — and the label sits above it. No colored accent border, no decorative
 icon puck. If color carries meaning, say so in text as well. A navigable tile
-uses `<CardActionArea>` and a trailing chevron only.
+is one interactive element with a trailing chevron only.
 
 ### Confirmation dialogs
 
