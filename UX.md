@@ -140,7 +140,7 @@ How the product behaves.
 
 ### Accessibility
 
-- `<button>` for actions, `<a>`/`<Link>` for navigation. Never a click handler on
+- `<button>` for actions, a real link for navigation. Never a click handler on
   a `div`.
 - One `<h1>` per page. Visual size and semantic level are separate. Never skip
   heading levels.
@@ -156,7 +156,7 @@ How the product behaves.
 - Hit areas are 24x24 minimum even where the visual is smaller (2.5.8) — pad the
   target rather than enlarging the glyph **[lint]**.
 - Never remove a focus outline without a `:focus-visible` replacement.
-- Touch targets ≥24px; primary actions ≥44px. A `size="small"` `IconButton`
+- Touch targets ≥24px; primary actions ≥44px. A small icon button
   (30px) is table-row only.
 - Landmarks present (`<main>`, `<nav>`, `<header>`). `document.title` updates on
   route change.
@@ -175,8 +175,8 @@ How the product behaves.
   label, and it is an example rather than an instruction (`e.g. jane@acme.com`).
 - Correct `type` and `inputmode` (`email`, `tel`, `url`, `inputmode="numeric"`)
   plus `autocomplete` tokens.
-- Related radios and checkboxes go in `<FormControl component="fieldset">` with
-  `<FormLabel component="legend">`.
+- Related radios and checkboxes go in a `<fieldset>` with
+  a `<legend>`.
 - Tab order matches visual order. `Enter` submits.
 - Disable spellcheck on emails, codes, and usernames.
 - Warn before navigating away with unsaved changes.
@@ -331,7 +331,7 @@ something else — say so and ask rather than building it.
 **A card is one logical unit, and its actions live inside it.** A toolbar, a form
 footer, or a section save belongs in the same card as the thing it acts on,
 separated by a hairline and set on `surface-subtle` — never split into its own
-`<Paper>`. A detached action bar reads as an unrelated fragment.
+surface. A detached action bar reads as an unrelated fragment.
 
 ### List page
 
@@ -494,18 +494,18 @@ outside the action area.
 Use when records are mobile-first, drag-ordered, or richer than scalars — not as
 a default alternative to rows.
 
-`<Card><CardContent>` → title row (`h5` plus overflow menu) → description → chip
-stack → footer (date, edit, delete). Every `IconButton` names its record
+Card → title row (`h5` plus overflow menu) → description → chip
+stack → footer (date, edit, delete). Every icon button names its record
 (`aria-label="Delete Website Redesign"`, not "Delete"). Whole-card navigation
 makes the card one interactive element with no nested buttons. Drag-to-reorder needs a keyboard
 or tap alternative.
 
 ### Stat / KPI card
 
-A plain themed `<Card>`. The number is the hero — `h3` with `component="p"`, not
+A plain themed card. The number is the hero — `h3` size in a `<p>`, not
 a heading — and the label sits above it. No colored accent border, no decorative
 icon puck. If color carries meaning, say so in text as well. A navigable tile
-uses `<CardActionArea>` and a trailing chevron only.
+is one interactive element with a trailing chevron only.
 
 ### Confirmation dialogs
 
