@@ -1,6 +1,6 @@
 # Taruvi design context
 
-Five documents. Each is read in a different situation; none duplicates another.
+Each document is read in a different situation; none duplicates another.
 If you find the same value in two files, that is a bug — delete one.
 
 ## What to read when
@@ -8,7 +8,7 @@ If you find the same value in two files, that is a bug — delete one.
 | You are… | Read |
 | --- | --- |
 | Building UI inside a Taruvi app: provider wiring, hooks, list/filter/sort/pagination | `taruvi-refine-providers` skill (in `Taruvi-ai/taruvi-skills`) |
-| Building UI inside a Taruvi app: which component, which prop, DataGrid v7 specifics | `taruvi-ui/components.md`, `taruvi-ui/datagrid.md` (this repo) |
+| Building UI inside a Taruvi app: which component, which prop | the app's existing components and its UI library's own docs |
 | Deciding what to build, or how it should behave | `UX.md` |
 | Building Taruvi-looking UI with no component library | `DESIGN.md` |
 | Orienting in a specific app repo | that repo's own `AGENTS.md` |
@@ -40,15 +40,6 @@ user and world models. They are the highest-leverage content in the whole set,
 and inventing them would have been worse than leaving them empty. A finding
 belongs here only if it changes what gets generated.
 
-### `taruvi-ui/` — component and DataGrid reference
-
-Two files, read only when the task needs them: `components.md` (which chip
-variant, which button size, which prop) and `datagrid.md` (MUI DataGrid v7
-behaviors that look like bugs and are not, pinned to v7 — see the version note
-at the top of that file). Not a skill with its own install/routing machinery —
-plain reference docs, kept separate from `taruvi-refine-providers` because that
-skill already owns Refine/provider wiring and these don't overlap it.
-
 ### `AGENTS.md` — per-app orientation
 
 Template. Copy into each app repo and fill in the paths. Deliberately separate
@@ -58,13 +49,6 @@ A client's own `DESIGN.md` (a rebrand/reskin) also lives per-app, next to that
 app's `themeOptions.ts` — never in this shared repo. See `DESIGN.md`'s Do's and
 Don'ts for what must carry over from Taruvi's default and what must be
 re-verified.
-
-### `LINT_CANDIDATES.md` — working list, not a permanent doc
-
-Rules a linter can enforce deterministically at zero token cost. Delete each
-entry as the rule ships, and delete the rule from `UX.md` at the same time. One
-entry (no toasts) carries its own blocker note rather than shipping as an
-enabled rule — see the file itself.
 
 ## Maintaining this
 

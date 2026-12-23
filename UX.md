@@ -36,8 +36,7 @@ project. This file covers *what to
 build and why*. `DESIGN.md` holds token values and is only for environments
 without the component library.
 
-Rules marked **[lint]** are candidates to move into ESLint; see
-`LINT_CANDIDATES.md`. Once a lint rule ships, delete the rule from here.
+Rules marked **[lint]** are candidates to move into ESLint. Once a lint rule ships, delete the rule from here.
 
 Sections are ordered by how much they change generation. The models and findings
 at the top tell an agent what to build; the standards below tell it what not to
@@ -486,7 +485,7 @@ The card view inherits the list's search, filters, chips, result count, and
 pagination unchanged. Switching view changes the presentation, never the query —
 a user who has filtered to seven records sees the same seven.
 
-Whole-card navigation uses `<CardActionArea>` with no nested buttons. If a card
+Whole-card navigation makes the card one interactive element with no nested buttons. If a card
 needs both navigation and its own actions, the actions go in an overflow menu
 outside the action area.
 
@@ -498,7 +497,7 @@ a default alternative to rows.
 `<Card><CardContent>` → title row (`h5` plus overflow menu) → description → chip
 stack → footer (date, edit, delete). Every `IconButton` names its record
 (`aria-label="Delete Website Redesign"`, not "Delete"). Whole-card navigation
-uses `<CardActionArea>` with no nested buttons. Drag-to-reorder needs a keyboard
+makes the card one interactive element with no nested buttons. Drag-to-reorder needs a keyboard
 or tap alternative.
 
 ### Stat / KPI card
